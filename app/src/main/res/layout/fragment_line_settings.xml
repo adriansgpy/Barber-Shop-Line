@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#222A35"
+    tools:context=".Fragments.Barber.LineSettingsFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fadeScrollbars="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_margin="12dp"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:textSize="28sp"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Configurações da fila" />
+
+            <TextView
+                android:layout_marginTop="40dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:drawableRight="@drawable/baseline_access_time_filled_24"
+                android:gravity="center"
+                android:drawablePadding="12dp"
+                android:layout_gravity="center"
+                android:textSize="20sp"
+                android:textColor="@color/white"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tempo para check-in" />
+
+            <CheckBox
+                android:layout_margin="28dp"
+                android:id="@+id/_510"
+                android:textSize="18sp"
+                android:buttonTint="@color/white"
+                android:layoutDirection="rtl"
+
+                android:layout_width="match_parent"
+                android:textColor="@color/white"
+                android:layout_height="wrap_content"
+                android:text="5/10 minutos"/>
+
+            <CheckBox
+                android:id="@+id/_1015"
+                android:layout_margin="28dp"
+                android:textSize="18sp"
+                android:layoutDirection="rtl"
+                android:buttonTint="@color/white"
+                android:layout_width="match_parent"
+                android:textColor="@color/white"
+                android:layout_height="wrap_content"
+                android:text="10/15 minutos"/>
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+
+</FrameLayout>

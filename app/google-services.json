@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "789869814765",
+    "firebase_url": "https://at-turbomais-default-rtdb.firebaseio.com",
+    "project_id": "at-turbomais",
+    "storage_bucket": "at-turbomais.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:789869814765:android:3a21e1e14242220a8efde4",
+        "android_client_info": {
+          "package_name": "com.at.barbershop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6bAtv1b5V_sLU7C8jwC_jAE-pcPBg4Jc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,71 @@
+package com.at.barbershop.Dialog;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
+
+import com.at.barbershop.R;
+import com.ebanx.swipebtn.OnStateChangeListener;
+import com.ebanx.swipebtn.SwipeButton;
+
+public class DialogWaitingAdm extends DialogFragment {
+
+
+    public interface onSwipButton{
+
+        void onButtonSwipped();
+
+    }
+
+    public void setOnSwipButton(onSwipButton listener){
+        this.listener = listener;
+    }
+
+    private onSwipButton listener;
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (getDialog() != null) {
+            WindowManager.LayoutParams params = getDialog().getWindow().getAttributes();
+            params.width = WindowManager.LayoutParams.MATCH_PARENT;
+            getDialog().getWindow().setAttributes(params);
+        }
+    }
+
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+
+        View view = LayoutInflater.from(getContext()).inflate(R.layout.dialog_near_turn, null);
+
+        SwipeButton swp = view.findViewById(R.id.swipe_btn);
+
+        swp.setOnStateChangeListener(new OnStateChangeListener() {
+            @Override
+            public void onStateChange(boolean active) {
+                if(listener!=null){
+                    listener.onButtonSwipped();
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        dismiss();
+                    }
+                },1500);
+
+
+
+            }
+        });
+
+
+        return view;
+
+    }
+}

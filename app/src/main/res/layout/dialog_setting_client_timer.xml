@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Defina um tempo aproximado até o fim deste atendimento."
+                android:textSize="24sp"/>
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+
+                    android:layout_margin="18dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+
+                        android:id="@+id/minus_timer"
+                        android:text="-"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="20dp"
+                        android:textStyle="bold"
+                        android:layout_weight="0.13"
+                        android:textSize="24sp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        />
+
+                    <TextView
+
+                        android:id="@+id/timer_txt"
+                        android:layout_weight="0.33"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:textStyle="bold"
+                        android:text="10 min"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textSize="24sp"
+                        />
+
+
+                    <Button
+                        android:textSize="24sp"
+                        android:id="@+id/plus_timer"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="20dp"
+                        android:layout_weight="0.13"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="+"/>
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_margin="18dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/cancel"
+                        android:text="Cancelar"
+                        android:background="@drawable/bg_btn"
+                        android:textColor="@color/black"
+                        android:layout_margin="8dp"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="20dp"
+                        android:textStyle="bold"
+                        android:layout_weight="0.5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        />
+
+
+
+                    <Button
+                        android:id="@+id/start"
+                        android:background="@drawable/bg_btn"
+                        android:textColor="@color/black"
+                        android:drawableRight="@drawable/baseline_access_time_filled_24"
+                        android:drawableTint="@color/black"
+                        android:layout_margin="8dp"
+                        android:paddingTop="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="20dp"
+                        android:layout_weight="0.5"
+                        android:textStyle="bold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Iniciar"/>
+
+
+                </LinearLayout>
+
+
+
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+</RelativeLayout>
