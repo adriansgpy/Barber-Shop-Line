@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="#242C37"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Client.QueueClientActivity">
+
+    <LinearLayout
+        android:layout_alignParentTop="true"
+        android:backgroundTint="#FFFFFF"
+        android:padding="10dp"
+        android:id="@+id/txt"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/name"
+            android:drawableLeft="@drawable/baseline_content_cut_24"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:gravity="center"
+            android:drawableTint="@color/white"
+            tools:text="Afonso Pena Vargas"
+            android:textSize="28sp" />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/disconnected"
+            android:drawablePadding="12dp"
+            android:padding="8dp"
+            android:background="@drawable/bg_btn"
+            android:backgroundTint="@color/orange"
+            android:textStyle="bold"
+            android:drawableLeft="@drawable/baseline_warning_24"
+            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:drawableTint="@color/black"
+            android:gravity="center"
+            android:text="Barbearia desconectada. Aguarde um momento até que o estabelecimento fique online novamente ou entre em contato com o proprietário."
+            android:textSize="18sp" />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/checkinWarn"
+            android:drawablePadding="12dp"
+            android:padding="8dp"
+            android:background="@drawable/bg_btn"
+            android:backgroundTint="@color/orange"
+            android:textStyle="bold"
+            android:drawableLeft="@drawable/baseline_warning_24"
+            android:layout_gravity="center"
+            android:textColor="@color/black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:drawableTint="@color/black"
+            android:gravity="center"
+            android:text="A sua vez está chegando, faça seu check-in 04:59"
+            android:textSize="18sp" />
+
+
+        <TextView
+            android:layout_below="@id/queue_count"
+            android:id="@+id/msg"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:text="Dirija-se ao estabelecimento, a sua vez está próxima!" />
+
+    </LinearLayout>
+
+    <LinearLayout
+            android:id="@+id/ll2"
+            android:layout_marginTop="20dp"
+            android:layout_below="@id/txt"
+            android:layout_width="match_parent"
+            android:background="@drawable/bg_btn"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/white"
+            android:layout_margin="12dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:textStyle="bold"
+                android:layout_height="wrap_content"
+                android:textSize="36sp"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textColor="@color/black"
+                android:layout_gravity="center"
+                android:text="Senha atual"/>
+
+        <TextView
+            android:id="@+id/current_client"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="50sp"
+            android:gravity="center"
+            android:textAllCaps="true"
+            android:textColor="@color/black"
+            android:layout_gravity="center"
+            android:text="8"/>
+
+        <TextView
+            android:id="@+id/timerInService"
+            android:layout_margin="20dp"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:drawableLeft="@drawable/baseline_access_time_filled_24"
+            android:drawableTint="@color/black"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:textColor="@color/black"
+            android:layout_gravity="center"
+            android:text="Tempo estimado 15:20"/>
+
+
+    </LinearLayout>
+
+    <LinearLayout
+            android:layout_below="@id/ll2"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:background="@drawable/bg_btn"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/white"
+            android:layout_margin="12dp"
+            android:orientation="vertical">
+        <TextView
+                android:layout_width="match_parent"
+                android:textStyle="bold"
+                android:layout_height="wrap_content"
+                android:textSize="36sp"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textColor="@color/black"
+                android:layout_gravity="center"
+                android:text="Sua senha"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:id="@+id/checkin_pending"
+            android:textSize="20sp"
+            android:drawableLeft="@drawable/baseline_warning_24"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="#D17D14"
+            android:layout_gravity="center"
+            android:text="Check-in pendente"/>
+
+        <TextView
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:drawableLeft="@drawable/baseline_check_circle_24"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textColor="#03AC33"
+            android:id="@+id/checkin_confirmed"
+            android:layout_gravity="center"
+            android:text="Check-in realizado"/>
+
+        <TextView
+                android:id="@+id/my_pass"
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="50sp"
+                android:gravity="center"
+                android:textAllCaps="true"
+                android:textColor="@color/black"
+                android:layout_gravity="center"
+                android:layout_marginBottom="20dp"
+                android:text="10"/>
+
+        <TextView
+            android:layout_margin="8dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:drawableLeft="@drawable/baseline_warning_24"
+            android:drawableTint="@color/black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Realize check-in para confirmar o seu atendimento, check-in não realizado poderá resultar no cancelamento do seu atendimento."
+            android:textAlignment="center"/>
+
+        <TextView
+            android:layout_margin="8dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:drawableTint="@color/black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fique atento! Quando a sua vez chegar, você deverá identificar-se para o atendente"
+            android:textAlignment="center"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_above="@id/leave_queue"
+        android:id="@+id/ll"
+        android:layout_margin="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:visibility="gone"
+            android:id="@+id/notification"
+            android:padding="18dp"
+            android:backgroundTint="@color/purple_700"
+            android:background="@drawable/circular_bg_white"
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/baseline_notifications_off_24"/>
+
+    </LinearLayout>
+
+    <Button
+        android:layout_alignParentBottom="true"
+        android:drawableTint="@color/black"
+        android:paddingStart="10dp"
+        android:layout_margin="4dp"
+        android:paddingEnd="20dp"
+        android:backgroundTint="#FFFFFF"
+        android:drawableLeft="@drawable/baseline_login_24"
+        android:background="@drawable/bg_btn"
+        android:id="@+id/leave_queue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Desejo sair da fila"
+        app:layout_constraintTop_toBottomOf="@id/ll"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:textColor="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</RelativeLayout>

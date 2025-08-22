@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1089322143350",
+    "project_id": "barbershop-line-b7d00",
+    "storage_bucket": "barbershop-line-b7d00.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089322143350:android:42c76772f712a002081957",
+        "android_client_info": {
+          "package_name": "com.bs.barbershop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfBQ1fygLYVMohe9q83R-h8lcwQjw427U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

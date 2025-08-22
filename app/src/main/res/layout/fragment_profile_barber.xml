@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#141313"
+    android:layout_height="match_parent"
+    tools:context=".Fragments.Barber.ProfileBarberFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:gravity="start"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/ll_barber_profile_infos"
+                    android:visibility="visible"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_margin="10dp"
+                    android:layout_marginTop="12dp"
+                    android:gravity="start"
+                    android:orientation="vertical">
+
+                    <TextView
+
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:gravity="start"
+                        android:text="Seu nome"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barber_name_edt"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="Digite o seu nome"
+                        android:enabled="false"
+                        android:textColorHint="#C8C1BEBE"
+                        android:layout_gravity="start"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:padding="16dp"
+                        android:text="Adrian Antônio de Souza Gomes"
+                        android:textColor="@color/white"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Sobre você"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barber_about_edt"
+                        android:textColorHint="#C8C1BEBE"
+                        android:layout_width="match_parent"
+                        android:enabled="false"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:padding="16dp"
+                        tools:text="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        android:textColor="@color/white"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/email_warn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawableRight="@drawable/baseline_warning_24"
+                        android:drawablePadding="8dp"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Email"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barber_email_edt"
+                        android:enabled="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:hint="Email para recuperação de conta (opcional)"
+                        android:padding="16dp"
+                        android:textColor="@color/white"
+                        android:textColorHint="#C8C1BEBE"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="ID"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barber_id_edt"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:enabled="false"
+                        android:lines="1"
+                        android:padding="16dp"
+                        android:text="7"
+                        android:textColor="@color/white"
+                        android:textColorHint="#C1BEBE"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Senha"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barber_pass_edt"
+                        android:enabled="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:ellipsize="end"
+                        android:hint="Digite a sua senha"
+                        android:gravity="start"
+                        android:lines="1"
+                        android:padding="16dp"
+                        android:text="123546"
+                        android:textColor="@color/white"
+                        android:textColorHint="#C8C1BEBE"
+                        android:textSize="18sp" />
+
+                    <Button
+                        android:visibility="gone"
+                        android:id="@+id/save_infos_barber_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="8dp"
+                        android:paddingEnd="8dp"
+                        android:drawableRight="@drawable/baseline_check_circle_24"
+                        android:drawableTint="@color/black"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn"
+                        android:text="Salvar informações"
+                        android:textColor="@color/black" />
+
+                    <Button
+                        android:drawablePadding="8dp"
+                        android:paddingEnd="8dp"
+                        android:visibility="visible"
+                        android:id="@+id/edit_infos"
+                        android:layout_width="match_parent"
+                        android:drawableRight="@drawable/baseline_edit_24"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn"
+                        android:text="Editar perfil"
+                        android:textColor="@color/black" />
+
+                    <Button
+                        android:drawablePadding="8dp"
+                        android:paddingEnd="8dp"
+                        android:visibility="visible"
+                        android:id="@+id/logoff_acc"
+                        android:layout_width="match_parent"
+                        android:drawableRight="@drawable/baseline_login_24"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn"
+                        android:text="Deletar conta"
+                        android:textColor="@color/black" />
+
+
+                </LinearLayout>
+
+                <ProgressBar
+                    android:visibility="visible"
+                    android:id="@+id/loading_barber_infos"
+                    android:layout_marginTop="20dp"
+                    android:layout_gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminateTint="@color/white"/>
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

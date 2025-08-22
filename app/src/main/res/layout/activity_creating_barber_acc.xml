@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:background="@drawable/default_bg"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Barber.CreatingBarberAcc">
+
+
+
+    <ScrollView
+
+        android:fadeScrollbars="false"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/ll1"
+            android:padding="12dp"
+            android:background="@drawable/bg_login_form"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_gravity="center"
+                android:id="@+id/roda"
+                android:layout_width="wrap_content"
+                android:background="@drawable/skull"
+                android:padding="40dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:drawableTint="@color/white"
+                android:layout_margin="10dp"
+                android:fontFamily="serif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vamos criar o seu perfil!"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:textColor="@color/white"/>
+
+
+
+
+            <EditText
+                android:drawableStart="@drawable/baseline_person_24"
+                android:layout_marginTop="10dp"
+                android:padding="16dp"
+                android:id="@+id/name_creating_acc_barber"
+                android:drawablePadding="12dp"
+                android:background="@drawable/bg_ed"
+                android:hint="Digite o seu nome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                />
+
+            <EditText
+                android:drawableStart="@drawable/baseline_email_24"
+                android:layout_marginTop="30dp"
+                android:textAllCaps="true"
+                android:padding="16dp"
+                android:id="@+id/email_creating_acc_barber"
+                android:drawablePadding="12dp"
+                android:inputType="textEmailAddress"
+                android:background="@drawable/bg_ed"
+                android:hint="Digite o seu Email (Opcional)"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                />
+
+            <EditText
+                android:drawableStart="@drawable/baseline_password_24"
+                android:layout_marginTop="30dp"
+                android:padding="16dp"
+                android:id="@+id/password_creating_acc_barber"
+                android:drawablePadding="12dp"
+                android:inputType="number"
+                android:background="@drawable/bg_ed"
+                android:hint="Digite a sua senha (mínimo 8 dígitos)"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+
+            <EditText
+                    android:drawableStart="@drawable/baseline_password_24"
+                    android:layout_marginTop="30dp"
+                    android:padding="16dp"
+                    android:id="@+id/password_confirmation_creating_acc_barber"
+                    android:inputType="number"
+                    android:drawablePadding="12dp"
+                    android:background="@drawable/bg_ed"
+                    android:hint="Confirme a sua senha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    />
+
+            <EditText
+                android:background="@drawable/bg_ed"
+                android:id="@+id/barber_infos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:layout_marginTop="30dp"
+                android:hint="Conte aqui um pouco da sua história para que o seus clientes possam te conhecer (Opcional)."
+                android:inputType="textMultiLine"
+                android:minLines="5"
+                android:maxLines="10"
+                android:gravity="top|start"
+            />
+
+            <TextView
+                android:drawableTint="@color/white"
+                android:layout_margin="14dp"
+                android:fontFamily="serif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vamos criar a sua barbearia!"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:textColor="@color/white"/>
+
+
+            <EditText
+                android:drawableStart="@drawable/baseline_person_24"
+                android:layout_marginTop="10dp"
+                android:padding="16dp"
+                android:id="@+id/name_barbershop_creating_acc_barber"
+                android:drawablePadding="12dp"
+                android:background="@drawable/bg_ed"
+                android:hint="Nome do estabelecimento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+
+            <EditText
+                android:drawableStart="@drawable/baseline_gps_fixed_24"
+                android:layout_marginTop="30dp"
+                android:padding="16dp"
+                android:id="@+id/address_creating_acc_barber"
+                android:drawablePadding="12dp"
+                android:inputType="textEmailAddress"
+                android:background="@drawable/bg_ed"
+                android:hint="Endereço"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+            />
+
+            <EditText
+                android:background="@drawable/bg_ed"
+                android:id="@+id/barbershop_infos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:layout_marginTop="30dp"
+                android:hint="Aqui você poderá inserir informações sobre a sua empresa para que o seu cliente possa ler(Opcional)"
+                android:inputType="textMultiLine"
+                android:minLines="5"
+                android:maxLines="10"
+                android:gravity="top|start"
+            />
+
+            <TextView
+                android:layout_margin="6dp"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:text="Dias de funcionamento do seu estabelecimento"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:id="@+id/rv_days_work"
+                tools:listitem="@layout/workdays_babershop"
+                android:layout_width="match_parent"
+                android:layout_marginBottom="8dp"
+                android:layout_height="wrap_content"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+
+                android:id="@+id/create"
+                    android:backgroundTint="@color/orange"
+                android:background="@drawable/bg_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableTint="@color/black"
+                android:text="Continuar"
+                android:paddingEnd="10dp"
+                android:textColor="@color/white" />
+
+
+            <ProgressBar
+                android:visibility="gone"
+                android:layout_margin="10dp"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminateTint="@color/white"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

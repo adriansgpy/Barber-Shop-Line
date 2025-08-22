@@ -1,0 +1,410 @@
+holder.sw.setOnStateChangeListener(new OnStateChangeListener() {
+            @Override
+            public void onStateChange(boolean active) {
+                alertShown[0] = false;
+
+                String pushID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("pushId", "");
+                String userID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("id", "");
+
+                final Query[] q = {FirebaseDatabase.getInstance().getReference("Users").child("Barber")
+                        .child(pushID)
+                        .child(userID)
+                        .child("queue").orderByKey()};
+
+                q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (snapshot.exists()) {
+                            Date currentDate = new Date();
+                            String qCheckinNumber = "";
+                            boolean haveCkeckin = false;
+                            for (DataSnapshot ds : snapshot.getChildren()) {
+                                String status = ds.child("status").getValue(String.class);
+                                String checkInTimeStr = ds.child("ckt").getValue(String.class);
+
+                                if ("Aguardando check-in".equals(status) && checkInTimeStr != null) {
+
+                                    try {
+                                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
+                                        Date checkInTime = sdf.parse(checkInTimeStr);
+
+                                        if (checkInTime != null && checkInTime.before(currentDate)) {
+                                            qCheckinNumber = ds.child("number").getValue(String.class);
+                                            haveCkeckin = true;
+                                            break;
+                                        }
+                                    } catch (ParseException e) {
+                                        e.printStackTrace(); // Trate a exceção de parsing
+                                    }
+                                }
+                            }
+
+
+                            if(haveCkeckin){
+
+                                if(holder.number.getText().toString().equals(qCheckinNumber)){
+
+                                    q[0] = FirebaseDatabase.getInstance().getReference("Users").child("Barber")
+                                            .child(pushID)
+                                            .child(userID)
+                                            .child("queue").orderByKey();
+                                    q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                        @Override
+                                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                            if (snapshot.exists()) {
+                                                for (DataSnapshot ds : snapshot.getChildren()) {
+                                                    if (ds.child("status").getValue(String.class).equals("Em atendimento")) {
+
+
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        @Override
+                                        public void onCancelled(@NonNull DatabaseError error) {
+
+                                        }
+                                    });
+
+                                    int currentIndex = getStatusIndex(item.getStatus());
+
+                                    if (item.getStatus().equals("Aguardando check-in")) {
+
+                                        currentIndex = 0;
+
+                                        String newStatus = statuses[currentIndex + 1];
+                                        item.setStatus(newStatus);
+                                        holder.status.setText(newStatus);
+
+                                        FirebaseDatabase.getInstance().getReference("Users")
+                                                .child("Barber")
+                                                .child(pushID)
+                                                .child(userID)
+                                                .child("queue")
+                                                .child(item.getNumber())
+                                                .child("status").setValue(newStatus);
+
+                                    } else {
+
+                                        if (currentIndex != -1 && currentIndex < statuses.length - 1) {
+
+                                            if (item.getStatus().equals("Em atendimento") || item.getStatus().equals("Check-in")) {
+
+
+                                                q[0] = FirebaseDatabase.getInstance().getReference("Users")
+                                                        .child("Barber")
+                                                        .child(pushID)
+                                                        .child(userID)
+                                                        .child("queue")
+                                                        .child(item.getNumber());
+
+                                                int finalCurrentIndex = currentIndex;
+                                                q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                                    @Override
+                                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                                                        if (!Objects.equals(snapshot.child("timer").getValue(String.class), "---")) {
+
+                                                            String newStatus = statuses[finalCurrentIndex + 1];
+                                                            item.setStatus(newStatus);
+                                                            holder.status.setText(newStatus);
+
+                                                            String pushID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("pushId", "");
+                                                            String userID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("id", "");
+                                                            FirebaseDatabase.getInstance().getReference("Users")
+                                                                    .child("Barber")
+                                                                    .child(pushID)
+                                                                    .child(userID)
+                                                                    .child("queue")
+                                                                    .child(item.getNumber())
+                                                                    .child("status").setValue(newStatus);
+
+                                                        } else {
+                                                            dialog = new DialogSettingClientTimer(item);
+                                                            dialog.setOnTimerSettedListener(BarberViewQueueAdapter.this);
+                                                            dialog.show(((AppCompatActivity) c).getSupportFragmentManager(), "");
+
+                                                        }
+
+                                                    }
+
+                                                    @Override
+                                                    public void onCancelled(@NonNull DatabaseError error) {
+
+                                                    }
+                                                });
+
+                                            } else if (item.getStatus().equals("Conclusão")) {
+
+                                                finalizeService(item);
+
+                                            } else {
+                                                String newStatus = statuses[currentIndex + 1];
+                                                item.setStatus(newStatus);
+                                                holder.status.setText(newStatus);
+
+                                                FirebaseDatabase.getInstance().getReference("Users")
+                                                        .child("Barber")
+                                                        .child(pushID)
+                                                        .child(userID)
+                                                        .child("queue")
+                                                        .child(item.getNumber())
+                                                        .child("status").setValue(newStatus);
+                                            }
+
+
+                                        } else {
+
+                                            if (item.getStatus().equals("Em atendimento")) {
+
+                                                Log.d("test item", String.valueOf(item.isInService()));
+
+                                                q[0] = FirebaseDatabase.getInstance().getReference("Users")
+                                                        .child("Barber")
+                                                        .child(pushID)
+                                                        .child(userID)
+                                                        .child("queue")
+                                                        .child(item.getNumber());
+
+                                                int finalCurrentIndex = currentIndex;
+                                                q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                                    @Override
+                                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                                                        if (!Objects.equals(snapshot.child("timer").getValue(String.class), "---")) {
+
+                                                            String newStatus = statuses[finalCurrentIndex + 1];
+                                                            item.setStatus(newStatus);
+                                                            holder.status.setText(newStatus);
+
+                                                            String pushID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("pushId", "");
+                                                            String userID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("id", "");
+                                                            FirebaseDatabase.getInstance().getReference("Users")
+                                                                    .child("Barber")
+                                                                    .child(pushID)
+                                                                    .child(userID)
+                                                                    .child("queue")
+                                                                    .child(item.getNumber())
+                                                                    .child("status").setValue(newStatus);
+
+                                                        } else {
+                                                            dialog = new DialogSettingClientTimer(item);
+                                                            dialog.setOnTimerSettedListener(BarberViewQueueAdapter.this);
+                                                            dialog.show(((AppCompatActivity) c).getSupportFragmentManager(), "");
+
+                                                        }
+
+                                                    }
+
+                                                    @Override
+                                                    public void onCancelled(@NonNull DatabaseError error) {
+
+                                                    }
+                                                });
+
+                                            } else if (item.getStatus().equals("Conclusão")) {
+
+                                                finalizeService(item);
+
+                                            }
+                                        }
+                                    }
+
+                                }else{
+                                    if(!alertShown[0]){
+                                        AlertDialog.Builder builder = new AlertDialog.Builder(c);
+                                        builder.setTitle("Atenção");
+                                        builder.setMessage("Existem clientes que estão com o prazo de check-in expirado. Para continuar, retire-os da fila ou confirme o seu checkin.");
+                                        builder.setPositiveButton("OK", (dialog, which) -> {
+                                            alertShown[0] = true;
+                                            dialog.dismiss();
+                                            if(listenerW != null){
+                                                listenerW.onWarnClosed();
+                                            }
+                                        });
+                                        builder.setCancelable(false);
+                                        builder.create().show();
+                                        alertShown[0] = true;
+                                    }
+                                }
+                            }else{
+
+                                q[0] = FirebaseDatabase.getInstance().getReference("Users").child("Barber")
+                                        .child(pushID)
+                                        .child(userID)
+                                        .child("queue").orderByKey();
+                                q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                        if (snapshot.exists()) {
+                                            for (DataSnapshot ds : snapshot.getChildren()) {
+                                                if (ds.child("status").getValue(String.class).equals("Em atendimento")) {
+
+
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
+
+                                    }
+                                });
+
+                                int currentIndex = getStatusIndex(item.getStatus());
+
+                                if (item.getStatus().equals("Aguardando check-in")) {
+
+                                    currentIndex = 0;
+
+                                    String newStatus = statuses[currentIndex + 1];
+                                    item.setStatus(newStatus);
+                                    holder.status.setText(newStatus);
+
+                                    FirebaseDatabase.getInstance().getReference("Users")
+                                            .child("Barber")
+                                            .child(pushID)
+                                            .child(userID)
+                                            .child("queue")
+                                            .child(item.getNumber())
+                                            .child("status").setValue(newStatus);
+
+                                } else {
+
+                                    if (currentIndex != -1 && currentIndex < statuses.length - 1) {
+
+                                        if (item.getStatus().equals("Em atendimento") || item.getStatus().equals("Check-in")) {
+
+
+                                            q[0] = FirebaseDatabase.getInstance().getReference("Users")
+                                                    .child("Barber")
+                                                    .child(pushID)
+                                                    .child(userID)
+                                                    .child("queue")
+                                                    .child(item.getNumber());
+
+                                            int finalCurrentIndex = currentIndex;
+                                            q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                                @Override
+                                                public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                                                    if (!Objects.equals(snapshot.child("timer").getValue(String.class), "---")) {
+
+                                                        String newStatus = statuses[finalCurrentIndex + 1];
+                                                        item.setStatus(newStatus);
+                                                        holder.status.setText(newStatus);
+
+                                                        String pushID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("pushId", "");
+                                                        String userID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("id", "");
+                                                        FirebaseDatabase.getInstance().getReference("Users")
+                                                                .child("Barber")
+                                                                .child(pushID)
+                                                                .child(userID)
+                                                                .child("queue")
+                                                                .child(item.getNumber())
+                                                                .child("status").setValue(newStatus);
+
+                                                    } else {
+                                                        dialog = new DialogSettingClientTimer(item);
+                                                        dialog.setOnTimerSettedListener(BarberViewQueueAdapter.this);
+                                                        dialog.show(((AppCompatActivity) c).getSupportFragmentManager(), "");
+
+                                                    }
+
+                                                }
+
+                                                @Override
+                                                public void onCancelled(@NonNull DatabaseError error) {
+
+                                                }
+                                            });
+
+                                        } else if (item.getStatus().equals("Conclusão")) {
+
+                                            finalizeService(item);
+
+                                        } else {
+                                            String newStatus = statuses[currentIndex + 1];
+                                            item.setStatus(newStatus);
+                                            holder.status.setText(newStatus);
+
+                                            FirebaseDatabase.getInstance().getReference("Users")
+                                                    .child("Barber")
+                                                    .child(pushID)
+                                                    .child(userID)
+                                                    .child("queue")
+                                                    .child(item.getNumber())
+                                                    .child("status").setValue(newStatus);
+                                        }
+
+
+                                    } else {
+
+                                        if (item.getStatus().equals("Em atendimento")) {
+
+                                            Log.d("test item", String.valueOf(item.isInService()));
+
+                                            q[0] = FirebaseDatabase.getInstance().getReference("Users")
+                                                    .child("Barber")
+                                                    .child(pushID)
+                                                    .child(userID)
+                                                    .child("queue")
+                                                    .child(item.getNumber());
+
+                                            int finalCurrentIndex = currentIndex;
+                                            q[0].addListenerForSingleValueEvent(new ValueEventListener() {
+                                                @Override
+                                                public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                                                    if (!Objects.equals(snapshot.child("timer").getValue(String.class), "---")) {
+
+                                                        String newStatus = statuses[finalCurrentIndex + 1];
+                                                        item.setStatus(newStatus);
+                                                        holder.status.setText(newStatus);
+
+                                                        String pushID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("pushId", "");
+                                                        String userID = c.getSharedPreferences("INFO", MODE_PRIVATE).getString("id", "");
+                                                        FirebaseDatabase.getInstance().getReference("Users")
+                                                                .child("Barber")
+                                                                .child(pushID)
+                                                                .child(userID)
+                                                                .child("queue")
+                                                                .child(item.getNumber())
+                                                                .child("status").setValue(newStatus);
+
+                                                    } else {
+                                                        dialog = new DialogSettingClientTimer(item);
+                                                        dialog.setOnTimerSettedListener(BarberViewQueueAdapter.this);
+                                                        dialog.show(((AppCompatActivity) c).getSupportFragmentManager(), "");
+
+                                                    }
+
+                                                }
+
+                                                @Override
+                                                public void onCancelled(@NonNull DatabaseError error) {
+
+                                                }
+                                            });
+
+                                        } else if (item.getStatus().equals("Conclusão")) {
+
+                                            finalizeService(item);
+
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        // Trate o erro se necessário
+                    }
+                });
+            }
+        });

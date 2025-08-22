@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#141313"
+    android:layout_height="match_parent"
+    tools:context=".Fragments.Barber.ProfileBarberFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <LinearLayout
+            android:id="@+id/linearLayout4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:gravity="start"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <ProgressBar
+                android:id="@+id/loading_barber_infos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:indeterminateTint="@color/white"
+                android:visibility="gone" />
+
+            <ScrollView
+                android:id="@+id/ll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fadeScrollbars="false"
+                android:fillViewport="true"
+                android:scrollbars="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:id="@+id/barbershop_infos_ll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_margin="10dp"
+                    android:layout_marginTop="12dp"
+                    android:gravity="start"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:drawableRight="@drawable/baseline_edit_24"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:text="Nome"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barbershop_profile_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:drawableTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:lines="1"
+                        android:padding="16dp"
+                        android:text="Barber shop Ricardo"
+                        android:textColor="@color/white"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawableRight="@drawable/baseline_edit_24"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Sobre a sua barbearia"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barbershop_profile_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:drawableTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:hint="Diga mais sobre a sua barbearia para os seus clientes"
+                        android:padding="16dp"
+                        tools:text="Estamos melhorando e aperfeiçoando a cada dia para melhores atendimentos. Obrigado pela preferência."
+                        android:textColor="@color/white"
+                        android:textColorHint="#C1BEBE"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawableRight="@drawable/baseline_edit_24"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Endereço"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <EditText
+                        android:id="@+id/barbershop_profile_address"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="Digite aqui o endereço da sua barbearia"
+                        android:layout_gravity="center"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn_square"
+                        android:backgroundTint="@color/white"
+                        android:drawableTint="@color/white"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:padding="16dp"
+                        android:text="Rua santana 431"
+                        android:textColor="@color/white"
+                        android:textColorHint="#C1BEBE"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="12dp"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/white"
+                        android:gravity="start"
+                        android:paddingEnd="8dp"
+                        android:text="Escala de trabalho"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/workdays_rv_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:backgroundTint="@color/white"
+                        android:visibility="visible"
+                        tools:listitem="@layout/workdays_babershop" />
+
+                    <Button
+                        android:visibility="gone"
+                        android:id="@+id/save_infos_barber_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="8dp"
+                        android:paddingEnd="8dp"
+                        android:drawableRight="@drawable/baseline_check_circle_24"
+                        android:drawableTint="@color/black"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn"
+                        android:text="Salvar informações"
+                        android:textColor="@color/black" />
+
+                    <Button
+                        android:drawablePadding="8dp"
+                        android:paddingEnd="8dp"
+                        android:visibility="visible"
+                        android:id="@+id/edit_infos"
+                        android:layout_width="match_parent"
+                        android:drawableRight="@drawable/baseline_edit_24"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/bg_btn"
+                        android:text="Editar perfil"
+                        android:textColor="@color/black" />
+
+                </LinearLayout>
+
+            </ScrollView>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

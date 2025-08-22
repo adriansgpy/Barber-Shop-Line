@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#222A35"
+    android:layout_height="match_parent"
+    tools:context=".Fragments.Client.ProfileClientFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:textSize="26sp"
+            android:layout_margin="8dp"
+            android:textColor="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Meu Perfil" />
+
+
+        <EditText
+            android:drawableStart="@drawable/baseline_person_24"
+            android:layout_margin="15dp"
+            android:padding="16dp"
+            android:id="@+id/name_creating_acc_client"
+            android:drawablePadding="12dp"
+            android:background="@drawable/bg_ed"
+            android:hint="Adrian Antônio de Souza Gomes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            />
+
+        <EditText
+            android:drawableStart="@drawable/baseline_email_24"
+            android:layout_margin="15dp"
+            android:padding="16dp"
+            android:id="@+id/email_creating_acc_client"
+            android:inputType="phone|number"
+            android:drawablePadding="12dp"
+            android:enabled="false"
+            android:background="@drawable/bg_ed"
+            android:hint="Não informado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            />
+
+        <EditText
+            android:drawableStart="@drawable/baseline_account_circle_24"
+            android:layout_margin="15dp"
+            android:padding="16dp"
+            android:id="@+id/a"
+            android:inputType="phone|number"
+            android:drawablePadding="12dp"
+            android:enabled="false"
+            android:background="@drawable/bg_ed"
+            tools:hint="adriansg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+
+        <EditText
+            android:drawableStart="@drawable/baseline_password_24"
+            android:layout_margin="15dp"
+            android:padding="16dp"
+            android:id="@+id/b"
+            android:inputType="phone|number"
+            android:drawablePadding="12dp"
+            android:enabled="false"
+            android:background="@drawable/bg_ed"
+            tools:hint="1257290"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="12dp"
+            android:buttonTint="@color/white"
+            android:text="Receber notificações das barbearias cadastradas"
+            android:textColor="@color/white" />
+
+
+    </LinearLayout>
+
+
+
+
+
+</FrameLayout>

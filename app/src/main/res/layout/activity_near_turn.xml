@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#222A35"
+        tools:context=".Activities.Client.YourTurnClient">
+    <TextView
+            android:id="@+id/qNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Cliente n°7" />
+
+    <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_marginTop="40dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Atenção, o estabelecimento está solicitando a sua presença para ser atendido. Dirija-se ao estabelecimento imediatamente e identifique-se ao atendente dizendo que você é o número 7 da fila."
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@+id/qNumber"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+
+    <!-- .  -->
+    <!--   -->
+
+
+
+
+    <TextView
+        android:id="@+id/timer_client"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:layout_margin="12dp"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView" />
+
+
+
+    <com.ebanx.swipebtn.SwipeButton
+            android:elevation="12dp"
+            android:id="@+id/swipe_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:inner_text="Desativar notificação"
+            app:inner_text_color="@android:color/white"
+            app:inner_text_size="16sp"
+            android:layout_margin="8dp"
+            app:inner_text_top_padding="18dp"
+            app:inner_text_bottom_padding="18dp"
+            app:inner_text_background="@drawable/shape_rounded"
+            app:button_image_disabled="@drawable/baseline_alarm_off_24"
+            app:button_image_enabled="@drawable/baseline_alarm_24"
+            app:button_left_padding="20dp"
+            app:button_right_padding="20dp"
+            app:button_top_padding="20dp"
+            app:button_bottom_padding="20dp"
+            app:button_background="@drawable/shape_button"
+
+            app:layout_constraintBottom_toTopOf="@+id/linearLayout8"
+            app:layout_constraintTop_toBottomOf="@+id/textView2" />
+
+    <LinearLayout
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:id="@+id/linearLayout8">
+
+
+        <ImageView
+                android:id="@+id/ppl"
+                android:padding="80dp"
+                android:layout_gravity="center"
+                android:visibility="gone"
+                android:backgroundTint="@color/white"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/baseline_emoji_people_24"/>
+
+        <!--<TextView
+                android:id="@+id/conf_txt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:layout_margin="12dp"
+                android:text="Confirme que você está se dirijinho ao estabelecimento clicando no botão verde abaixo."
+                android:textColor="@color/white"
+                android:textSize="16sp"/>
+
+        <Button
+                android:id="@+id/confirm_presence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_btn"
+                android:backgroundTint="#BDFF58"
+                android:drawableLeft="@drawable/baseline_check_circle_outline_24"
+                android:drawableTint="@color/black"
+                android:textStyle="bold"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:text="estou a caminho"
+                android:textColor="@color/black"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />-->
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:layout_margin="12dp"
+                android:text="Caso você queira cancelar seu agendamento, clique no botão vermelho abaixo."
+                android:textColor="@color/white"
+                android:textSize="16sp"/>
+
+        <Button
+                android:id="@+id/exit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableLeft="@drawable/baseline_close_24"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="12dp"
+                android:background="@drawable/bg_btn"
+                android:backgroundTint="#E2FF6363"
+                android:drawableTint="@color/black"
+                android:textStyle="bold"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:text="cancelar agendamento"
+                android:textColor="@color/black"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

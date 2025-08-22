@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:background="@drawable/bg"
+    android:layout_height="match_parent"
+    tools:context=".Activities.Login">
+
+
+
+    <LinearLayout
+        android:id="@+id/ll1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_marginTop="20dp"
+            android:layout_gravity="center"
+            android:id="@+id/roda"
+            android:layout_width="wrap_content"
+            android:background="@drawable/baseline_content_cut_24"
+            android:padding="40dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+                android:layout_marginTop="90dp"
+                android:background="@drawable/bottom_login"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+            <TextView
+                    android:drawableTint="@color/white"
+                    android:drawableRight="@drawable/baseline_login_24"
+                    android:layout_margin="10dp"
+                    android:textStyle="bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Entre na sua conta"
+                    android:gravity="center"
+                    android:textSize="24sp"
+                    android:textColor="@color/white" />
+
+            <EditText
+                    android:drawableStart="@drawable/baseline_person_24"
+                    android:layout_margin="16dp"
+                    android:padding="16dp"
+                    android:drawablePadding="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/gray1"
+                    android:backgroundTint="#000000"
+                    android:drawableTint="@color/gray1"
+                    android:background="@drawable/bg_ed"
+                    android:hint="Digite o seu login"
+                    android:inputType="number"
+                    android:id="@+id/id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            <EditText
+                    android:drawablePadding="12dp"
+                    android:background="@drawable/bg_ed"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/gray1"
+                    android:inputType="number"
+                    android:backgroundTint="#000000"
+                    android:drawableTint="@color/gray1"
+                    android:drawableStart="@drawable/baseline_password_24"
+                    android:hint="Digite a sua senha"
+                    android:layout_margin="16dp"
+                    android:padding="16dp"
+                    android:id="@+id/pass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            <ProgressBar
+                    android:id="@+id/loading"
+                    android:visibility="gone"
+                    android:layout_margin="20dp"
+                    android:layout_gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminateTint="@color/white" />
+
+
+            <Button
+                    android:text="Entrar"
+                    android:id="@+id/enter"
+                    android:drawableRight="@drawable/baseline_keyboard_arrow_right_24"
+                    android:drawableTint="@color/white"
+                    android:textColor="@color/white"
+                    android:layout_margin="12dp"
+                    android:backgroundTint="@color/orange"
+                    android:paddingEnd="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_btn" />
+
+            <TextView
+                    android:layout_gravity="center"
+                    android:drawableTint="@color/black"
+                    android:layout_margin="10dp"
+                    android:textStyle="bold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ou, caso não tenha uma conta..."
+                    android:gravity="center"
+                    android:backgroundTint="@color/orange"
+                    android:textSize="22sp"
+                    android:textColor="@color/white" />
+
+            <Button
+                    android:text="Criar Conta"
+                    android:id="@+id/create_acc"
+                    android:drawableRight="@drawable/baseline_keyboard_arrow_right_24"
+                    android:drawableTint="@color/white"
+                    android:textColor="@color/white"
+                    android:layout_margin="12dp"
+                    android:backgroundTint="@color/orange"
+                    android:paddingEnd="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_btn" />
+
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

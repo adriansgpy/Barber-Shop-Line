@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageButton
+        android:id="@+id/close"
+        android:padding="12dp"
+        android:background="@android:color/transparent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/baseline_close_24"/>
+
+    <RelativeLayout
+        android:layout_below="@id/close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/clientN"
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:textColor="@color/black"
+                android:fontFamily="serif"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cliente n°4"/>
+
+            <TextView
+                android:layout_margin="8dp"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:fontFamily="serif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Clique em algum dos status abaixo para alterar a situação do cliente"/>
+
+            <Button
+                android:id="@+id/kick_btn"
+                android:backgroundTint="#E47E19"
+                android:background="@drawable/bg_btn"
+                android:layout_margin="8dp"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Expulsar da fila"/>
+
+            <Button
+                android:id="@+id/on_hold"
+                android:layout_marginTop="26dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#FFC107"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Em espera (Status atual)"/>
+
+            <Button
+                android:id="@+id/checkin_btn"
+                android:background="@drawable/bg_btn"
+                android:layout_margin="8dp"
+                android:backgroundTint="#36C803"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Check-in"/>
+
+            <Button
+                android:id="@+id/in_service_btn"
+                android:background="@drawable/bg_btn"
+                android:backgroundTint="#47D327"
+                android:layout_margin="8dp"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Em atendimento"/>
+
+            <Button
+                android:id="@+id/finishing_btn"
+                android:backgroundTint="#47D327"
+                android:background="@drawable/bg_btn"
+                android:layout_margin="8dp"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Finalizando"/>
+
+            <Button
+                android:id="@+id/finished_btn"
+                android:backgroundTint="@color/colorPrimary"
+                android:background="@drawable/bg_btn"
+                android:layout_margin="8dp"
+                android:textColor="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Concluído"/>
+
+
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>
